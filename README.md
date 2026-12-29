@@ -24,11 +24,11 @@ Chọn **Chơi ngay** và xoay ngang. Dùng cần trái để di chuyển. Chạ
 
 ## Phát hành
 
-Thư mục `docs/` là toàn bộ trang tĩnh có thể chạy ngay. Để dùng GitHub Pages trên [tuhachiz/phonglinh](https://github.com/tuhachiz/phonglinh), hãy thực hiện sau khi mã nguồn đã có trên nhánh `main`.
+Mỗi lần đẩy lên `main`, [Publish Phong Linh](https://github.com/tuhachiz/phonglinh/actions/workflows/pages.yml) dựng trang di động và chạy `npm test`. Khi kiểm thử thành công, GitHub Actions đưa nội dung `docs/` lên nhánh `gh-pages`. Nếu có nhiều lần đẩy liên tiếp, quy trình ưu tiên bản mới nhất. Không cần đẩy thủ công lên nhánh phát hành.
 
-1. Mở [Settings → Pages](https://github.com/tuhachiz/phonglinh/settings/pages).
-2. Chọn **Deploy from a branch**, nhánh **main**, thư mục **/docs** rồi bấm **Save**.
-3. Chờ GitHub báo triển khai thành công và mở [trang giới thiệu](https://tuhachiz.github.io/phonglinh/) hoặc [bản chơi trên điện thoại](https://tuhachiz.github.io/phonglinh/mobile/).
+Quy trình chỉ báo thành công cho bản phát hành khi [mã commit đang chạy](https://tuhachiz.github.io/phonglinh/revision.txt) trùng với commit nguồn và nội dung [trang chơi](https://tuhachiz.github.io/phonglinh/mobile/) khớp với bản đã kiểm tra. Nếu kiểm thử thất bại, bản trước vẫn chạy. Có thể chạy lại quy trình bằng **Run workflow** trên nhánh `main`.
+
+[GitHub Pages](https://github.com/tuhachiz/phonglinh/settings/pages) của dự án dùng **Deploy from a branch → gh-pages → / (root)**. Tệp `revision.txt` được tạo riêng lúc phát hành. Khi thay đổi cách dựng trang di động trong `build-mobile.mjs`, hãy cập nhật cả bước `Publish only the tested site` để hai bản khớp nhau.
 
 Trên máy chủ tĩnh khác, tải toàn bộ nội dung bên trong `docs/` lên vị trí muốn phục vụ. Giữ nguyên cấu trúc thư mục. Dùng HTTPS để hỗ trợ cài lên màn hình chính. Liên kết chơi và mã QR được tạo theo địa chỉ triển khai. Tài nguyên dùng đường dẫn tương đối nên có thể đặt game trong thư mục con.
 

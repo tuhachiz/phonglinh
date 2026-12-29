@@ -15,29 +15,39 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      site: ${{ steps.site.outputs.tree }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          package-manager-cache: false
       - run: npm run build
       - run: npm test
+      - name: Record the exact site that passed the tests
+        id: site
+        run: |
+          git add -- docs
+          echo "tree=$(git write-tree --prefix=docs/)" >> "$GITHUB_OUTPUT"
 
   publish:
     if: github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
+      actions: read
       contents: write
       pages: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Publish the tested site to the existing Pages branch
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Publish only the tested site
+        id: publish
         env:
-          GH_TOKEN: ${{ github.token }}
+          TESTED_TREE: ${{ needs.check.outputs.site }}
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin main gh-pages
@@ -45,12 +55,48 @@ jobs:
             echo "A newer version is on main. Skipping this run."
             exit 0
           fi
-          node build-mobile.mjs
-          git add -- docs/mobile/index.html
+          # The mobile build copies game.html. Avoid running project code with write access.
+          git update-index --add --cacheinfo "100644,$(git rev-parse HEAD:game.html),docs/mobile/index.html"
+          test "$(git write-tree --prefix=docs/)" = "$TESTED_TREE"
+          revision=$(echo "$GITHUB_SHA" | git hash-object -w --stdin)
+          git update-index --add --cacheinfo "100644,$revision,docs/revision.txt"
           tree=$(git write-tree --prefix=docs/)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           release=$(git commit-tree "$tree" -p origin/gh-pages -m "Deploy Phong Linh from $GITHUB_SHA")
           git push origin "$release:refs/heads/gh-pages"
-          # A push with GITHUB_TOKEN does not trigger the branch build automatically.
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+      - name: Request a build only if Pages did not start one
+        if: steps.publish.outputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ steps.publish.outputs.release }}
+        run: |
+          set -euo pipefail
+          for delay in 3 7 10; do
+            sleep "$delay"
+            started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$RELEASE&event=dynamic" \
+              --jq 'any(.workflow_runs[]; .path == "dynamic/pages/pages-build-deployment")')
+            if [ "$started" = true ]; then
+              echo "GitHub Pages already started a build for $RELEASE."
+              exit 0
+            fi
+          done
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Confirm the public site serves this commit
+        if: steps.publish.outputs.release
+        run: |
+          set -euo pipefail
+          base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          for attempt in {1..36}; do
+            url="$base/revision.txt?ref=$GITHUB_SHA&try=$attempt"
+            if live=$(curl -fsL --max-time 8 "$url") && [ "$live" = "$GITHUB_SHA" ]; then
+              curl -fsSL --max-time 15 "$base/mobile/?ref=$GITHUB_SHA" -o "$RUNNER_TEMP/mobile.html"
+              cmp game.html "$RUNNER_TEMP/mobile.html"
+              echo "[Chơi Phong Linh]($base/mobile/) · ${GITHUB_SHA:0:7}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::Pages did not serve the expected revision in time."
+          exit 1
