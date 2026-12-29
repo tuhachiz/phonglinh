@@ -1,0 +1,56 @@
+name: Publish Phong Linh
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phonglinh-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - run: npm test
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the tested site to the existing Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main gh-pages
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "A newer version is on main. Skipping this run."
+            exit 0
+          fi
+          node build-mobile.mjs
+          git add -- docs/mobile/index.html
+          tree=$(git write-tree --prefix=docs/)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          release=$(git commit-tree "$tree" -p origin/gh-pages -m "Deploy Phong Linh from $GITHUB_SHA")
+          git push origin "$release:refs/heads/gh-pages"
+          # A push with GITHUB_TOKEN does not trigger the branch build automatically.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
