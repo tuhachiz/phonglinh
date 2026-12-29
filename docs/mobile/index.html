@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi" class="phone">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#112431">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phong Linh">
+<link rel="manifest" href="./phong-linh.webmanifest">
+<link rel="apple-touch-icon" href="./seal-180.png">
+<title>Phong Linh Mobile — Hành trình nhẫn giả</title>
+<style>
+html{background:#112431}
+#boot{position:fixed;inset:0;z-index:99999;display:flex;gap:14px;justify-content:center;align-items:center;color:#fff0c6;background:#112431;font:600 16px system-ui}
+#boot a,#boot button{font:inherit;color:inherit;background:transparent;padding:12px;border:1px solid;border-radius:6px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23ce4527' width='32' height='32' rx='6'/%3E%3Cpath stroke='white' fill='none' stroke-width='2' d='M4 15h19a4 4 0 1 0-4-4M8 19h12a4 4 0 1 1-4 4M6 10h6'/%3E%3C/svg%3E">
+</head>
+<body>
+<div role="status" id="boot">Phong Linh<noscript> · Bật JavaScript để chơi hoặc <a href="./">xem giới thiệu</a></noscript></div>
+<template id="game">
+<section id="rotate" aria-labelledby="rotateTitle" role="status">
+ <img src="logo.webp" alt="Phong Linh" draggable="false">
+ <div class="turnPrompt">
+  <svg class="turnIcon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" aria-hidden="true">
+   <path d="M10 43A41 41 0 0 1 45 10m-9-5 10 5-7 9M90 57a41 41 0 0 1-35 33m9 5-10-5 7-9"/>
+   <g><rect x="33" y="20" width="34" height="60" rx="6" fill="#102537"/><path d="M44 26h12m-9 48h6"/><path fill="#ffce72" stroke="none" d="m50 37 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/></g>
+  </svg>
+  <h2 id="rotateTitle">Xoay ngang điện thoại</h2>
+  <p id="rotateLine">Đặt máy nằm ngang để vào game.</p>
+  <p class="turnHelp">Nếu màn hình vẫn đứng, hãy bật tự động xoay.</p>
+  <button class="installApp" data-install>Thêm vào màn hình chính</button>
+ </div>
+</section>
+<dialog id="installGuide" aria-labelledby="installTitle">
+ <form method="dialog"><button class="close" aria-label="Đóng hướng dẫn" value="close">×</button></form>
+ <header><img src="./seal-180.png" width="52" height="52" alt=""><div><h2 id="installTitle">Phong Linh Mobile</h2><p>Lưu game vào màn hình chính</p></div></header>
+ <div class="platforms">
+  <section id="iosHelp"><h3>iPhone · Safari</h3><p>Chạm <b>Chia sẻ</b>, chọn <b>Thêm vào Màn hình chính</b>. Bật <b>Mở dưới dạng ứng dụng web</b> nếu có, rồi chọn <b>Thêm</b>.</p></section>
+  <section><h3>Android · Chrome</h3><p>Mở menu <b>⋮</b>, chọn <b>Cài đặt và tạo lối tắt</b>, rồi chọn <b>Cài đặt</b> hoặc <b>Thêm vào màn hình chính</b>.</p></section>
+ </div>
+ <p class="connectNote">Nếu đang xem trong ứng dụng khác, hãy mở liên kết bằng Safari hoặc Chrome. Cần có mạng để mở game.</p>
+</dialog>
+<div id="land"></div>
+<div id="petals"></div>
+<main id="intro">
+ <button class="installApp phoneOnly" data-install><img src="./seal-180.png" width="28" height="28" alt="">Thêm vào màn hình chính</button>
+ <div id="menu">
+  <img id="logo" src="logo.webp" alt="Phong Linh" draggable="false">
+  <h1>Hành trình Làng Lá</h1>
+  <div class="menuBtns">
+   <button class="big red" data-act="choose"><i data-icon="star"></i>Vào Làng Lá</button>
+  </div>
+ </div>
+ <div id="version">Phong Linh · 1.20</div>
+</main>
+<main id="choose" hidden></main>
+<main id="play" hidden>
+ <div id="arenaFrame"><div id="pan"><div id="scene"><canvas width="1280" height="720" id="field" aria-label="Sân đấu"></canvas></div></div><div id="offLeft" class="pointer" hidden></div><div id="offRight" class="pointer" hidden></div></div>
+ <div id="status"></div>
+ <div id="goal"></div>
+ <div id="labBar" hidden></div>
+ <div id="bar"></div>
+ <div id="joy" aria-label="Cần di chuyển"><div></div></div>
+ <div id="mobileGuide" class="phoneOnly"></div>
+ <div id="mobileHands" class="phoneOnly"></div>
+ <div id="notice"></div>
+</main>
+<nav id="tools"></nav>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+</template>
+<script type="module" src="phone-entry.js"></script>
+</body></html>

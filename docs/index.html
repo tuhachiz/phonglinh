@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff9ea">
+<meta name="description" content="Khám phá Làng Lá trong Phong Linh. Chọn nhẫn giả, tự tay vẽ thủ ấn và chiến đấu trên điện thoại.">
+<title>Phong Linh · Hành trình nhẫn giả</title>
+<link rel="icon" href="./seal-180.png">
+<link rel="stylesheet" href="./intro.css">
+<script type="module" src="./intro.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a href="#gioi-thieu" class="brand"><img src="./seal-180.png" alt="" width="40" height="40">Phong Linh</a>
+    <nav id="nav" aria-label="Khám phá">
+      <a href="#gioi-thieu" aria-current="location">Giới thiệu</a>
+      <a href="#nhan-gia">Nhẫn giả</a>
+      <a href="#lang">Làng Lá</a>
+      <a href="#cach-choi">Cách chơi</a>
+    </nav>
+    <a href="#ma-qr" class="headerPlay gameLink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>
+      <span>Chơi trên điện thoại</span>
+    </a>
+    <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="gioi-thieu" class="hero">
+    <picture>
+      <source media="(max-width: 1000px)" srcset="./title-phone.webp">
+      <img class="vista" src="./title.webp" width="1672" height="941" alt="Nhẫn giả choàng khăn đỏ nhìn xuống thung lũng hoa anh đào" fetchpriority="high">
+    </picture>
+    <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap lead">
+      <div class="invitation">
+        <h1><img src="./logo.webp" alt="Phong Linh" width="1152" height="384" fetchpriority="high"><span>Hành trình nhẫn giả</span></h1>
+        <p class="tag">Vượt 8 màn, thu thập sách nhẫn thuật và triệu hồi linh thú Làng Lá.</p>
+        <div class="handoff" id="ma-qr">
+          <button class="qr" aria-label="Phóng to mã QR" aria-haspopup="dialog"><img src="./play.svg" width="123" height="123" alt="Mã QR để mở Phong Linh trên điện thoại"></button>
+          <div>
+            <h2>Quét mã để chơi</h2>
+            <p>Dành cho iPhone và Android</p>
+            <button class="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l3.5-3.5a5 5 0 1 0-7.1-7.1L11.8 5m.4 14-1.7 1.6a5 5 0 1 1-7.1-7.1L7 10a5 5 0 0 1 7.1 0"/></svg>
+              <span aria-live="polite">Sao chép liên kết</span>
+            </button>
+            <input id="url" readonly aria-label="Liên kết chơi trên điện thoại" hidden>
+          </div>
+        </div>
+        <a class="play gameLink" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l15 9-15 9z"/></svg>Chơi ngay</a>
+        <p class="landscape" hidden>Xoay ngang điện thoại để chơi</p>
+      </div>
+    </div>
+    <a class="discover" href="#nhan-gia">Khám phá<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg></a>
+  </section>
+  <section id="nhan-gia" class="cast wrap">
+    <div class="profiles">
+      <div class="kicker">Nhẫn giả</div>
+      <h2>Ba lối chiến đấu</h2>
+      <div id="bio" aria-live="polite"></div>
+    </div>
+    <div id="portraits" role="group" aria-label="Xem hồ sơ nhẫn giả"></div>
+  </section>
+  <section id="lang" class="world">
+    <div class="wrap">
+      <div class="kicker">Khám phá</div>
+      <h2>Một ngày ở Làng Lá</h2>
+      <div id="places" role="group" aria-label="Các địa điểm trong làng"></div>
+      <figure>
+        <img src="./village.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Quảng trường Làng Lá" id="scenery">
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap guide" id="cach-choi">
+    <div>
+      <div class="kicker">Cách chơi tại Làng Lá</div>
+      <h2>Một nút, mười hai ấn</h2>
+      <ol>
+        <li><h3>Di chuyển và ra đòn</h3><p>Kéo cần bên trái để chạy. Chạm nút tròn bên phải để đánh gần, giữ để ném phi tiêu.</p></li>
+        <li><h3>Luyện thuật ở sân tập</h3><p>Mở Sách Làng Lá, chọn một thuật rồi vẽ theo hướng dẫn. Nhấc ngón tay sau mỗi nét trong nút tròn.</p></li>
+        <li><h3>Thi triển trong trận</h3><p>Vẽ lại chuỗi ấn đã học rồi chạm chính nút đó. Chạm lúc vạch trắng vào vùng vàng để giảm 20% thời gian hồi chiêu.</p></li>
+      </ol>
+    </div>
+    <div class="example">
+      <div class="flame"></div>
+      <h3>Hào hỏa cầu</h3>
+      <p>Hỏa độn · 6 ấn</p>
+      <div id="sequence"></div>
+      <p>Trong làng, chạm <b>Sân tập</b> rồi chọn <b>Thử Hào hỏa cầu</b> để luyện sáu nét này.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#gioi-thieu"><img src="./seal-180.png" width="36" height="36" alt="">Phong Linh</a><a href="#ma-qr" class="gameLink"><span>Quét mã để chơi</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div></footer>
+<dialog aria-labelledby="qrTitle">
+  <form method="dialog"><button aria-label="Đóng">×</button></form>
+  <h2 id="qrTitle">Chơi trên điện thoại</h2>
+  <img src="./play.svg" width="270" height="270" loading="lazy" alt="Mã QR bản điện thoại">
+  <p>Quét mã bằng camera iPhone hoặc điện thoại Android, mở liên kết rồi xoay ngang màn hình.</p>
+</dialog>
+</body></html>

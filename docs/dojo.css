@@ -1,0 +1,132 @@
+/* The tower and the open dueling ground share a single opponent picker. */
+#choose .location[data-act=mode-tower]{background:linear-gradient(#594376,#312841);animation-delay:.18s}
+#choose .location[data-act=mode-tower]:after{background:#312841}
+.phone #modal[data-kind=dojo]{padding:calc(7px + var(--st)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl))}
+.phone #modal[data-kind=dojo]>.panel:has(.dojo){
+ width:min(100%,928px);max-width:none;padding:4px;border:1px solid #e9bf76;border-radius:16px;box-shadow:var(--depth);
+ background:linear-gradient(130deg,#215346,#09292a);color:var(--paper);overflow:hidden
+}
+.phone #modal[data-kind=dojo]>.panel>.close{right:9px;top:8px;width:37px;height:37px}
+.dojo{display:grid;grid-template-columns:51% minmax(0,1fr);grid-template-rows:46px minmax(0,1fr);
+ height:min(546px,calc(100dvh - var(--st) - var(--sb) - 32px));overflow:hidden;text-align:left;border-radius:11px;
+ font:700 15px/1.22 Nunito,sans-serif}
+.dojo header{display:flex;grid-column:1/-1;gap:5px;align-items:center;padding:0 51px 4px 3px}
+.phone #modal .dojo header button{display:flex;justify-content:center;align-items:center;gap:7px;
+ padding:0 17px;height:40px;font-size:16px;border:1px solid transparent;border-radius:9px;color:#f8e9c8}
+.phone #modal .dojo header [aria-pressed=true]{color:#283023;background:linear-gradient(#fff0c5,#eaba73);border-color:#ffe5a0}
+.dojo header svg{width:21px;height:21px}
+.dojo aside{display:flex;flex-direction:column;min-height:0;background:#0d302f;border-radius:10px 0 0 10px}
+.progressName{display:flex;justify-content:space-between;color:#f9d48d;border-bottom:1px solid #f3ddb535;padding:8px 13px;gap:4px;font-size:14px}
+.progressName span{color:#fff2d4}
+.foeGrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;
+ overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#e6bc78 transparent;
+ gap:6px;padding:2px 9px 10px;min-height:0}
+.phone #modal .foeGrid h3{grid-column:1/-1;margin:5px 0 0;color:#f9d48d;font:700 15px Nunito;padding:0}
+.phone #modal .pickFoe{touch-action:pan-y;display:flex;align-items:center;justify-content:center;flex-direction:column;
+ gap:1px;min-height:74px;padding:4px 2px;position:relative;color:#fff3d8;font-size:14px;line-height:1.16;
+ background:linear-gradient(145deg,#326251,#17443e);border:1px solid #f5ddab3b;border-radius:9px}
+.phone #modal .pickFoe[aria-pressed=true]{background:linear-gradient(138deg,#b34124,#732c25);border-color:#ffce75;box-shadow:inset 0 0 0 1px #fbc266}
+.foeSprite{display:block;background-repeat:no-repeat;background-size:600% 100%;background-position:0 0;aspect-ratio:1;height:48px;flex:none}
+.foeSprite.mirror{transform:scaleX(-1)}
+.foeSprite.dojoHero{background-size:600% 200%}
+.foeSprite.dojoMob{background-size:400% 200%;background-position:66.666667% 100%}
+.stairs{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:7px}
+.phone #modal .stairs .pickFoe{min-height:59px;padding:5px 5px 5px 26px;gap:3px;flex-direction:row;justify-content:flex-start;text-align:left}
+.stairs .foeSprite{height:43px}
+.pickFoe b{position:absolute;left:4px;top:6px;color:#ffce7a;font-size:13px}
+.pickFoe>svg{width:15px;height:15px;flex:none;margin-left:auto;color:#ffdb9a}
+.dojo article{display:grid;grid-template-rows:44% minmax(0,1fr) auto;color:#192e29;background:linear-gradient(135deg,#fffbe9,#ffe9bf);min-height:0}
+.rivalStage,.dojoResult header{position:relative;isolation:isolate;overflow:hidden;background-position:center 54%;background-size:cover;
+ display:flex;align-items:center;justify-content:space-between;padding:5px 14px;color:var(--paper);text-shadow:0 2px 2px #151b20}
+.rivalStage:after,.dojoResult header:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0b2525f5,#122e2fc9 39%,#141f250c 76%);z-index:-1}
+.rivalStage b,.dojoResult b{color:#ffd582;font-size:14px}
+.phone #modal .rivalStage h2,.phone #modal .dojoResult h2{margin:4px 0;font:700 clamp(19px,3vw,32px)/1.22 Lora;color:#fff3d8}
+.movingFoe{position:relative;display:grid;place-items:center;height:96%;min-width:34%;margin-right:1%}
+.movingFoe:before{content:"";position:absolute;width:76%;height:14%;bottom:0;border-radius:50%;background:#240e1361}
+.movingFoe .foeSprite{height:100%;position:absolute;filter:drop-shadow(0 3px 2px #1d131c66)}
+@media(prefers-reduced-motion:no-preference){
+ .movingFoe .dojoBoss{animation:dojoStrike 3s steps(1,end) infinite,approach 3s ease-in-out infinite}
+ .movingFoe .dojoMob{animation:mobStrike 3s steps(1,end) infinite,approach 3s ease-in-out infinite}
+ .movingFoe .dojoHero{animation:heroStrike 3s steps(1,end) infinite,approach 3s ease-in-out infinite}
+}
+@keyframes dojoStrike{0%,82%,100%{background-position:0 0}44%,73%{background-position:40% 0}54%{background-position:60% 0}65%{background-position:80% 0}}
+@keyframes mobStrike{0%,83%,100%{background-position:66.666667% 100%}47%,75%{background-position:33.333333% 0}55%{background-position:100% 0}66%{background-position:0 100%}}
+@keyframes heroStrike{0%,83%,100%{background-position:0 0}50%,74%{background-position:20% 0}65%{background-position:40% 0}}
+.rivalInfo{overflow:auto;touch-action:pan-y;padding:10px 14px;scrollbar-width:thin}
+.phone #modal .rivalInfo p{margin:6px 0 0;color:#523825;font:700 14px/1.3 Nunito}
+.enemySkills{display:flex;flex-wrap:wrap;gap:4px 10px}
+.enemySkills span{display:flex;align-items:center;gap:5px;font-size:14px}
+.enemySkills i{display:grid;place-items:center;background:var(--pine);border-radius:6px;width:24px;height:24px}
+.enemySkills svg{width:18px;height:18px}
+.dojo footer{padding:6px 13px 10px;border-top:1px solid #79562445}
+.phone #modal .dojo footer .big{width:100%;font-size:16px;min-height:41px;padding:6px;margin:0}
+.phone #modal .panel:has(.dojoResult){padding:4px;border-radius:15px;max-width:590px}
+.dojoResult header{border-radius:10px 10px 0 0;text-align:left;height:clamp(78px,30dvh,145px)}
+.dojoResult>div{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:9px 5px 13px}
+.phone #modal .dojoResult>div .big{font-size:15px;padding:7px 13px;min-height:40px;margin:0}
+.phone #modal .dojoResult p{margin:9px auto 3px;font-size:16px}
+.dojoResult small{font-size:14px;color:#754736}
+#play #labBar:not([hidden]){position:absolute;bottom:var(--floor);left:calc(var(--start) + var(--leftW));right:calc(var(--edge) + var(--rack));display:flex;align-items:center;justify-content:center;gap:5px;z-index:3}
+.phone #play.forming #labBar:not([hidden]){display:none}
+.phone #play #labBar button{color:var(--paper);background:var(--glass);box-shadow:var(--depth);border:1px solid #ffdf9282;
+ display:flex;align-items:center;gap:5px;border-radius:24px;min-height:40px;padding:6px 12px;font-size:14px;white-space:nowrap}
+#labBar svg{width:18px;height:18px;color:var(--amber)}
+.phone #play #labBar [aria-pressed=true]{background:#862f20}
+.phone #play.highHero:has(#labBar:not([hidden])):not(.forming) #mobileGuide{bottom:calc(var(--floor) + 48px)}
+@media(max-width:740px),(max-height:340px){
+ .dojo{grid-template-rows:43px minmax(0,1fr)}
+ .phone #modal .dojo header button{font-size:14px;padding:0 10px;gap:4px}
+ .phone #modal .pickFoe{min-height:62px;font-size:13px}
+ .foeSprite{height:38px}
+ .stairs .foeSprite{height:32px}
+ .phone #modal .stairs .pickFoe{min-height:48px;padding:3px 4px 3px 22px}
+ .foeGrid{gap:4px;padding-inline:6px}
+ .progressName{padding:6px 8px;font-size:13px}
+ .rivalInfo{padding:6px 9px}
+ .rivalStage{padding:4px 11px}
+ .phone #modal .rivalInfo p{margin:4px 0 0;font-size:13px}
+ .enemySkills i{width:19px;height:19px}
+ .enemySkills svg{width:16px;height:16px}
+ .enemySkills span{font-size:13px}
+ .phone #modal .dojo footer .big{font-size:15px;min-height:38px;padding:4px}
+ .dojo footer{padding:4px 9px 8px}
+ .phone #play #labBar button{padding:5px 9px}
+ #labBar svg{display:none}
+ .phone #modal[data-kind=yard] .actions{margin-top:12px;gap:9px}
+ .phone #modal[data-kind=yard] .big{font-size:14px;padding:5px 10px}
+}
+@media(max-width:580px){
+ .dojo header svg{display:none}
+ .stairs{grid-template-columns:minmax(0,1fr)}
+ .phone #modal .stairs .pickFoe{padding:2px 8px 2px 26px;gap:7px;min-height:44px}
+ .phone #modal .dojo header button{padding:0 7px}
+ .phone #modal .dojoResult>div .big{padding:7px;font-size:14px}
+ .phone #play #labBar button{padding:4px 7px;font-size:13px}
+}
+
+
+.towerTactics{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin:0 0 6px;color:#843018;font-size:14px}
+.towerTactics span{display:inline-flex;align-items:center;gap:4px;color:#175040}
+.towerTactics svg{width:17px;height:17px}
+.dojoResult .towerRecap{display:block;margin:4px 7px 0;color:#1c574c}
+@media(max-height:360px){
+ .phone #modal .dojo article:has(.towerTactics){grid-template-rows:37% minmax(0,1fr) auto}
+ .towerTactics{margin:0 0 4px;gap:2px 8px;font-size:13px}
+ .phone #modal .dojoResult:has(.towerRecap) header{height:24dvh}
+ .dojoResult .towerRecap{font-size:13px}
+}
+@media(max-height:410px){
+ .phone #modal .rivalInfo .towerHint{display:none}
+ .rivalInfo:has(.towerTactics){padding-block:6px}
+}
+
+/* Leave the battlefield clear while the cast lands. */
+.phone .watchingFall #tools,.phone .watchingFall #play :is(#joy,#bar,#labBar,#mobileHands,#mobileGuide,#notice,.pointer){visibility:hidden}
+@media(max-width:820px){
+ .phone #play #labBar button{padding-inline:8px}
+ #labBar svg{display:none}
+}
+@media(max-width:610px){
+ .phone #play #labBar:not([hidden]){gap:3px}
+ .phone #play #labBar button{padding-inline:6px}
+}

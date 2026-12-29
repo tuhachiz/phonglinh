@@ -1,0 +1,284 @@
+/* Small-screen layout. The combat controls stay at the same coordinates
+   during a move, including when the player has several choices. */
+.phoneOnly,.pointer{display:none}
+#arenaFrame,#pan,#scene{display:contents}
+.phone{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--g:10px;--brass:#ddad69;--teal:#193933}
+.phone body{height:100%;height:100dvh;-webkit-touch-callout:none}
+.phone .phoneOnly{display:flex}
+.phone #version{bottom:calc(var(--sb) + 7px);left:calc(var(--sl) + 12px);font-size:12px}
+.phone #tools{right:calc(var(--sr) + 12px);top:calc(var(--st) + 10px);gap:9px}
+.phone #tools .round,.phone .pauseTools .round{width:43px;height:43px}
+.phone .pauseTools{display:flex;justify-content:center;gap:18px;margin:14px auto}
+.phone .close{width:42px;height:42px;top:9px;right:9px}
+.phone #modal,.phone #choose{padding:calc(var(--st) + 10px) calc(var(--sr) + 8px) calc(var(--sb) + 16px) calc(var(--sl) + 8px);overscroll-behavior:contain}
+.phone .panel{flex:none;max-width:100%}
+.phone #modal .panel{max-width:min(100%,720px)}
+.phone #choose .panel,.phone #modal .panel:has(.bookShell),.phone #modal .panel:has(.studio){max-width:100%}
+.phone #modal .panel:has(.bookShell){padding:6px}
+.phone .panel>.close+h2{padding:0 30px;font-size:23px}
+.phone .actions>.big,.phone .actions>.textbtn{min-height:45px}
+.phone [data-page=choose] #tools{display:none}
+.phone .studio .textbtn,.phone .trainBtn,.phone #slowHands{min-height:40px}
+.phone .studio header{gap:6px;padding:0 35px 0 4px}
+.phone #modal .panel:has(.studio){padding:14px}
+.phone .studio .cat{font-size:11px}
+.phone .menuBtns .big{min-height:50px;font-size:18px}
+.phone .howTo{min-height:42px}
+.phone .touchList{display:grid;width:100%;gap:4px}
+.phone .touchRoute,.phone .touchRoute>div,.phone .meterNote{display:flex;align-items:center;gap:4px}
+.phone .touchRoute strong{font:700 14px Lora;white-space:nowrap}
+.phone .touchRoute>div{margin-left:auto;gap:3px}
+.phone #mobileGuide .past{background:#176757;color:#d2ffeb}
+.phone #mobileGuide .now{background:#ffcf74;color:#322012}
+.phone .meterNote{font-size:13px;width:100%;justify-content:space-between;color:#f7ddb0;text-align:left}
+.phone .meterNote span{font-variant-numeric:tabular-nums}
+.phone .mobileTime{width:100%;height:4px;position:relative;background:#070f15;border-radius:6px}
+.phone .mobileTime i{display:block;background:#69dfbc;height:100%;border-radius:inherit}
+.phone .mobileTime.finish{height:14px;margin:3px 0 1px;background:repeating-linear-gradient(90deg,#253e48 0 calc(10% - 2px),#617883 calc(10% - 2px) 10%)}
+.phone .mobileTime.finish i{position:absolute;background:linear-gradient(#fff7af,#ffb334);box-shadow:0 0 10px #eebb6590}
+.phone .mobileTime #marker{top:-4px;bottom:-4px}
+
+@media(orientation:landscape){
+ .phone .bookShell{display:grid;grid-template-columns:minmax(174px,30%) minmax(0,1fr);min-height:0;height:min(85dvh,590px)}
+ .phone .bookShell aside{min-height:0;display:flex;flex-direction:column}
+ .phone .bookShell aside>div:first-child{display:block;padding:12px}
+ .phone .bookShell h3{font-size:18px}
+ .phone .bookShell .trainBtn{margin-top:7px;width:100%}
+ .phone .bookShell .allArts{display:block;overflow-y:auto;max-height:none}
+ .phone .bookShell .allArts .entry{font-size:13px;white-space:normal;width:100%;padding:8px 9px}
+ .phone .bookShell article{padding:15px 18px 22px;overflow-y:auto;display:block;font-size:15px}
+ .phone .bookShell article>*+*{margin-top:9px}
+ .phone .bookShell article h2{padding-right:22px;font-size:23px}
+ .phone .bookShell .cat{padding-right:32px;letter-spacing:.04em;gap:10px}
+ .phone .bookShell .foot{flex-wrap:wrap;gap:10px;padding-top:9px}
+ .phone .bookShell .foot .big{width:100%}
+ .phone #modal .panel:has(.studio){max-width:760px}
+}
+@media(orientation:landscape) and (max-height:515px){
+ .phone #choose .panel{display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:6px 15px;padding:15px 18px 19px;width:min(96vw,850px)}
+ .phone #choose .panel>.close+h2{font-size:19px;grid-column:1;padding:0}
+ .phone #choose .pickGrid{grid-column:1;grid-row:2/4;margin:0;gap:6px}
+ .phone #choose .portrait{height:clamp(67px,22dvh,108px)}
+ .phone .hero small{display:none}
+ .phone .hero strong{font-size:14px}
+ .phone .hero .tick{width:21px;height:21px;top:3px;right:2px}
+ .phone #profile{grid-column:1;grid-row:4;margin:0;min-height:0}
+ .phone #profile p{display:none}
+ .phone #profile .stats{font-size:12px}
+ .phone #choose h3{grid-row:1;grid-column:2;font-size:18px;padding-right:32px}
+ .phone #choose .villages{grid-column:2;grid-row:2;gap:5px;margin:0}
+ .phone .vil{flex-direction:column;gap:2px;font-size:12px}
+ .phone .vil small{display:none}
+ .phone #kit{grid-column:2;grid-row:3;margin:3px 0;font-size:13px;gap:4px 12px}
+ .phone #kit .textbtn{min-height:36px}
+ .phone #kit>span{display:none}
+ .phone #choose .actions{grid-column:2;grid-row:4;margin:0;gap:9px;flex-wrap:nowrap}
+ .phone #choose .big{min-width:0;flex:1;font-size:14px;padding:.5em}
+ .phone #modal .panel:has(.studio){padding:10px 15px 14px}
+ .phone .studio header{margin-bottom:7px}
+ .phone .studyScene{height:clamp(117px,39dvh,180px)}
+ .phone .studio .cat,.phone .studio footer span{display:none}
+ .phone .studio footer{position:absolute;top:0;right:155px}
+ .phone .studio h2{font-size:21px}
+ .phone #fingerTip{font-size:13px;padding:5px 0}
+ .phone .studyKeys{gap:5px 7px}
+ .phone .studyKeys canvas{height:32px;object-fit:contain;max-width:42%}
+ .phone .studyKeys button{padding:1px 4px;min-height:40px}
+ .phone .studyKeys kbd{position:static;font-size:13px}
+ .phone .studyKeys span{font-size:13px}
+}
+/* Keep the chapter action accessible even on short devices. */
+.phone .touchBook article{min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0}
+.phone .touchBook .pageContent{min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin}
+.phone .touchBook .pageContent>*{flex-shrink:0}
+.phone .touchBook .foot{margin-top:auto;padding:10px 12px 14px;background:#ffe9bd;flex:none;font-size:14px;line-height:1.28;justify-content:center}
+.phone .touchBook .foot button{min-height:42px}
+.phone .touchBook .foot .big{margin:0;font-size:16px}
+.phone .touchBook .notes a{display:inline-block;padding:5px 0}
+.phone .touchBook .allArts .entry{min-height:51px}
+@media(orientation:landscape){
+ .phone .touchBook{height:min(600px,calc(100dvh - var(--st) - var(--sb) - 42px))}
+ .phone .touchBook .foot{display:flex;flex-direction:row;flex-wrap:wrap;gap:7px}
+ .phone .touchBook .foot p{flex:1;min-width:134px;font-size:13px}
+ .phone .touchBook .foot .big{width:auto;padding:.57em 1em}
+ .phone #modal[data-kind=pause] .small{max-width:min(535px,100%);padding:16px 22px}
+ .phone #modal[data-kind=pause] h2{font-size:22px}
+ .phone #modal[data-kind=pause] p{margin:7px 0;font-size:14px}
+ .phone .pauseTools{position:absolute;left:11px;top:8px;margin:0;gap:4px}
+ .phone #modal[data-kind=pause] .actions{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:12px}
+ .phone #modal[data-kind=pause] .big{font-size:15px;min-width:0;min-height:45px;padding:.52em}
+ .phone #modal[data-kind=pause] .textbtn{min-height:37px}
+ .phone #play #mobileGuide .meterNote{font-size:13px}
+}
+@media(orientation:landscape) and (max-width:710px){
+ .phone .touchBook{grid-template-columns:154px minmax(0,1fr)}
+ .phone .touchBook .foot p{display:none}
+ .phone .touchBook .foot .big{width:100%}
+ .phone .touchBook .allArts .entry{padding:6px;gap:5px}
+ .phone .touchBook aside>div:first-child{padding:9px}
+}
+
+/* Orientation is also checked by the simulation. Hide background actions
+   before the first module loads, including the menu and open dialogs. */
+#rotate{display:none}
+@media (orientation:portrait){
+ .phone body>:not(#rotate,#installGuide,#boot){display:none!important}
+ .phone #rotate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;touch-action:none;text-align:center;color:#fff6df;background:linear-gradient(#ffefd649 0%,transparent 23%,transparent 40%,#0e213265 55%,#0d1c31f5 79%,#0d1c31 100%),url(title-phone.webp) 82% 45% / cover no-repeat #102237}
+ #rotate img{width:min(65vw,34dvh,355px);margin-top:calc(env(safe-area-inset-top) + 4dvh);filter:drop-shadow(0 2px 1px #ffefd0cc)}
+ .turnPrompt{padding:8px 18px calc(env(safe-area-inset-bottom) + 7dvh);text-shadow:0 2px 6px #081423}
+ .turnIcon{width:clamp(58px,10dvh,106px);height:auto;color:#ffdc93;filter:drop-shadow(0 2px 4px #080f22);margin-bottom:1.8dvh}
+ .turnIcon g{transform-origin:50px 50px;animation:turnPhone 3.4s cubic-bezier(.6,.05,.25,1) infinite}
+ #rotate h2{font-size:clamp(22px,6.5vw,36px);text-wrap:balance}
+ #rotateLine{margin:10px 0 5px;font-size:clamp(16px,4.4vw,21px)}
+ .turnHelp{font-size:clamp(13px,3.6vw,17px);color:#d1dce3;text-wrap:balance}
+}
+@keyframes turnPhone{0%,13%,100%{transform:rotate(0)}45%,80%{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.turnIcon g{transform:rotate(90deg)}}
+
+.phone #land{background-size:cover}
+.phone #intro #menu{width:min(44vw,88dvh,490px);left:calc(25% + var(--sl)/2);top:calc(49% + (var(--st) - var(--sb))/2)}
+.phone #intro #logo{max-height:29dvh;object-fit:contain}
+.phone #intro h1{font-size:clamp(11px,2.8dvh,17px);letter-spacing:.17em}
+.phone #intro .menuBtns{width:min(94%,264px);margin-top:4dvh;gap:13px;grid-template-columns:1fr 1fr}
+.phone #intro .menuBtns .big{grid-column:1/-1;min-height:clamp(45px,12dvh,60px);font-size:clamp(16px,4.4dvh,21px);padding:.45em}
+.phone #intro .menuBtns [data-act=startFire]{--light:#31746a;--mid:#1e584d;--low:#0b3b34;--line:#d5bb7c;--rim:#0a372d;color:#fff0c4;text-shadow:0 1px 3px #092929}
+.phone #intro .menuBtns :is([data-act=leafbook],.howTo){grid-column:auto;justify-self:stretch;font:700 clamp(13px,3.35dvh,16px) Nunito;min-height:42px;padding:4px 5px;border:1px solid #ffe4a19c;border-radius:25px;background:#132331c9;color:#fff4d6;box-shadow:0 2px 7px #1c121b45;text-shadow:0 1px 3px #060f15;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap;text-decoration:none}
+.phone #intro [data-act=leafbook]:before,.phone #intro [data-act=leafbook]:after,.phone #intro .howTo i{display:none}
+.phone #intro #version{left:auto;right:calc(12px + var(--sr))}
+.phone #intro [data-act=leafbook] svg{width:17px}
+
+/* Full bleed artwork with stationary controls on top. */
+.phone{
+ --gap:clamp(5px,1.6dvh,9px);
+ --rack:clamp(194px,min(28vw,63dvh),292px);
+ --floor:max(12px,calc(4px + var(--sb)));
+ --edge:calc(var(--sr) + clamp(10px,2vw,24px));
+ --start:calc(var(--sl) + clamp(10px,2vw,24px));
+ --leftW:clamp(134px,21vw,204px);
+ --top:calc(var(--st) + clamp(9px,2.7dvh,18px));
+ --actions:clamp(46px,14dvh,63px);
+ --padHeight:clamp(144px,min(44dvh,var(--rack) * .76),214px);
+ --deck:calc(var(--padHeight) + var(--actions) + 9px);
+ --glass:linear-gradient(150deg,#102439c4,#0515258a);
+ --hair:1.3px solid #fff3c389;
+ --shadow:0 2px 6px #10101a3d,inset 0 0 0 2px #10162420;
+ --stick:clamp(100px,min(35dvh,16.8vw),165px);
+}
+.phone #play{color:#fff3dd;background:#122231}
+.phone #play:before,.phone #play #notice{display:none}
+.phone #play button,.phone #play #joy{touch-action:none;user-select:none;-webkit-user-select:none}
+.phone #arenaFrame{display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.phone #pan{display:block;position:absolute;left:0;top:0;will-change:transform}
+.phone #scene,.phone #field{display:block;position:absolute;width:100%;height:100%;max-width:none;max-height:none;inset:0}
+.phone #scene:before,.phone #scene:after{content:"";position:absolute;inset:0;left:calc(100% - 1px);width:100%;background:inherit;transform:scaleX(-1);pointer-events:none;clip-path:inset(0 0 0 45%)}
+.phone #scene:before{left:calc(1px - 100%);clip-path:inset(0 45% 0 0)}
+.phone #arenaFrame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0e11255a,transparent 27%,transparent 83%,#100e2338),linear-gradient(90deg,#12132745,transparent 25%,transparent 72%,#12132745)}
+.phone #arenaFrame .pointer{display:block;background:#57251cb8;color:#ffe3af;border:1px solid #ffdd94b8;padding:3px 6px;position:absolute;z-index:2;font-size:14px;transform:translateY(-50%);border-radius:12px}
+
+/* Compact heads-up display. */
+.phone #play #status{top:var(--top);left:var(--start);width:var(--leftW);min-width:0;gap:7px;border-radius:35px 13px 13px 35px;background:linear-gradient(110deg,#0a1c2aea,#0d1d2cb0);border:var(--hair);padding:4px 9px 6px 4px;font-size:14px;box-shadow:var(--shadow)}
+.phone #status .portrait{display:block;width:45px;height:45px;flex:none;border:1.5px solid #ffdf90}
+.phone #status>div{min-width:0}
+.phone #status b{display:block;font:700 13px/1.15 Lora;white-space:nowrap;text-shadow:0 1px 3px #000}
+.phone #status .meter{height:14px;min-width:0;margin-top:3px;border:1px solid #08132190}
+.phone .meter span{font-size:11px;line-height:13px;text-shadow:0 1px 2px #000}
+.phone #play #goal{display:block;font:700 13px/1.25 Nunito;left:var(--start);width:var(--leftW);top:calc(var(--top) + 66px);transform:none;background:#101a2aa6;border:0;border-radius:20px;padding:4px 6px;text-shadow:0 1px 2px #000}
+.phone [data-page=play] #tools,.phone #play.forming.lowCast~#tools{display:flex;right:var(--edge);top:var(--top);gap:8px}
+.phone [data-page=play] #tools .round{background:var(--glass);color:#fff7dc;border:var(--hair);box-shadow:var(--shadow);text-shadow:0 1px 3px #060e18}
+.phone [data-page=play] #tools .round:before{display:none}
+.phone #tools .openBook{width:85px;border-radius:22px;gap:6px;font-size:14px}
+.phone #tools .openBook svg{width:21px}
+.phone #play #joy{display:flex;width:calc(var(--stick) * var(--joy-size,1));height:calc(var(--stick) * var(--joy-size,1));opacity:var(--joy-opacity,1);left:calc(var(--start) + 1vw);right:auto;bottom:calc(var(--floor) + 3dvh);border:2px solid #fff4d3a8;box-shadow:0 3px 12px #0d101836,inset 0 0 0 4px #19233621,inset 0 0 22px #0d162542;background:radial-gradient(circle,#18233930 46%,#fff4cd61 47%,#15243652 49%,#1022367a);transition:background-color .15s,border-color .15s}
+.phone #play #joy:before,.phone #play #joy:after{content:'';position:absolute;inset:5%;pointer-events:none;background:linear-gradient(#fff3c9ce 0 0) top center / 3px 10% no-repeat,linear-gradient(#fff3c9ce 0 0) bottom center / 3px 10% no-repeat}
+.phone #play #joy:after{transform:rotate(90deg)}
+.phone #joy div{width:43%;height:auto;background:radial-gradient(circle at 42% 32%,#fff9d38c,#e6e4d079 64%,#ffe9a86e);border:2px solid #fff5c3d1;box-shadow:0 4px 10px #06132550,inset 0 0 0 3px #24374b24;z-index:1;transition:transform .12s ease-out}
+.phone #play #joy.steering{border-color:#fff3bf;background-color:#1128454f}
+.phone #joy.steering div{transition:none;background:radial-gradient(circle at 40% 30%,#e8ffddda,#61d7b5ab 65%,#224e56aa)}
+.phone #play.forming #joy{display:none}
+
+
+/* Keep the same touch targets under the thumb through every seal. */
+.phone #play #bar,.phone #play.forming #bar{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:9px;max-width:none;width:var(--rack);height:var(--deck);bottom:var(--floor);top:auto;left:auto;right:var(--edge);translate:none;transform:none;z-index:3}
+.phone .artSlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap);height:var(--padHeight)}
+.phone .artSlots{grid-template-columns:repeat(3,minmax(0,1fr));height:100%}
+.phone #bar button{font:700 15px/1 Nunito;color:#fffae7;border-radius:30%;background:linear-gradient(160deg,#19293c88,#0b162990);border:var(--hair);box-shadow:var(--shadow);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transition:background-color .1s,transform .07s,opacity .14s;min-width:0;text-shadow:0 1px 3px #0c101e,0 0 3px #0c101e}
+.phone #bar button.follow{background:linear-gradient(140deg,#ffe997df,#ed9c35cc);border-color:#fff3b9;color:#421c0e;text-shadow:0 1px 2px #fff2a5ab;box-shadow:0 0 0 2px #7e401651,inset 0 0 0 2px #fff1a857,0 0 12px #ffe9936e}
+.phone #bar [data-skill="0"]{background:linear-gradient(145deg,#f45525c7,#971f1bc2);color:#fff5dc;border-color:#ffda93ed}
+.phone #bar .onBeat{background:linear-gradient(#fff697,#ffae39);color:#431b09;box-shadow:0 0 16px #ffbc48;text-shadow:none}
+.phone #bar [data-skill] b{position:absolute;right:6px;top:3px;font:700 12px Nunito;text-shadow:0 1px 3px #182333}
+.phone #bar [data-skill] svg{width:23px;height:23px;filter:drop-shadow(0 1px 2px #0c15214f)}
+.phone #bar .waiting svg{opacity:.4}
+.phone #bar .artSlots span{font:700 13px/1.06 Nunito}
+.phone #bar .artSlots [data-skill="8"]{background:linear-gradient(150deg,#b575269e,#af3918b3);border-color:#ffd778}
+.phone #bar .artSlots [data-skill="3"]{background:linear-gradient(150deg,#167b9790,#174268b0)}
+.phone #bar button.touchDown,.phone #bar .holding,.phone #bar button:active{filter:brightness(1.22);transform:scale(.93);border-color:#ffecb8;background-color:#102333cb;box-shadow:0 0 12px #ffe28f82}
+
+.phone #play #mobileHands{display:none}
+.phone #play.forming #mobileHands{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;bottom:var(--floor);left:var(--start);width:var(--leftW);gap:9px;z-index:1}
+.phone .gripView{width:min(100%,34dvh);overflow:hidden;border:var(--hair);border-radius:17px;padding:4px 0 6px;color:#fff0c0;text-align:center;background:radial-gradient(ellipse at center,#164a48bf,#0b1a2dc4);box-shadow:var(--shadow)}
+.phone .gripView canvas{width:100%;display:block}
+.phone #mobileGuide{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;left:calc(var(--start) + var(--leftW) + 10px);right:calc(var(--edge) + var(--rack) + 10px);bottom:var(--floor);margin:auto;max-width:424px;text-align:center;color:#fff3d9;gap:5px;font:700 15px/1.22 Nunito;pointer-events:none}
+.phone #mobileGuide button{pointer-events:auto}
+.phone #play:not(.forming,.highHero) #mobileGuide,.phone #play.forming.lowCast #mobileGuide{bottom:auto;top:var(--top);right:calc(var(--edge) + max(var(--rack),var(--tools-width,0px)) + 10px)}
+.phone .touchMessage,.phone .lastSpell{font-size:14px;padding:7px 12px;max-width:100%;border-radius:15px;border:1px solid #ffde9969;background:#0c1b2ba8;text-wrap:balance;text-shadow:0 1px 3px #182234}
+.phone .lastSpell>div{margin-top:6px;display:flex;gap:5px;justify-content:center}
+.phone .learning{font:700 15px Lora;display:flex;align-items:center;gap:8px;justify-content:center;background:linear-gradient(#ffe8a3e6,#edb257d6);border-radius:25px;border:1px solid #fff0be;color:#422819;box-shadow:0 2px 5px #43260c73;min-height:45px;padding:6px 16px}
+.phone #play.forming #mobileGuide{border:1px solid #ffdf9cad;border-radius:14px;padding:7px 12px 10px;gap:5px;box-shadow:0 3px 10px #1e132344;background:linear-gradient(130deg,#0c252de3,#0c1b2dcc)}
+.phone .touchRoute{flex-wrap:wrap}
+.phone .touchRoute strong{flex:1;text-align:left}
+.phone .meterNote span{flex:none}
+.phone .touchRoute>span{width:19px;display:flex;justify-content:center}
+@media(max-height:355px){
+ .phone{--floor:max(7px,var(--sb));--actions:44px;--padHeight:142px;--top:calc(var(--st) + 7px)}
+ .phone #intro #logo{max-height:25dvh}
+ .phone #intro .menuBtns{margin-top:2dvh;gap:10px}
+ .phone #intro .menuBtns .big{min-height:41px;font-size:15px}
+ .phone #play.forming #mobileGuide{padding:5px 8px 8px;gap:3px}
+ .phone #play #mobileHands .gripView{max-width:91px}
+ .phone #play #goal{font-size:12px;padding-block:2px}
+ .phone #play.forming #mobileHands{gap:6px}
+}
+@media(max-width:760px){
+ .phone{--rack:191px;--gap:5px;--leftW:131px;--start:calc(var(--sl) + 9px);--edge:calc(var(--sr) + 9px)}
+ .phone #play #status{padding:5px 7px;border-radius:12px}
+ .phone #play #status .portrait{display:none}
+ .phone #play #goal{font-size:12px;top:calc(var(--top) + 63px)}
+ .phone #bar .artSlots span{font-size:12px}
+ .phone #tools .openBook{width:75px;font-size:13px;gap:3px}
+ .phone .touchRoute strong{font-size:13px}
+ .phone .touchRoute>span,.phone #intro [data-act=leafbook] i{display:none}
+ .phone #play.forming #mobileGuide{padding:5px 7px 8px}
+ .phone .lastSpell,.phone .touchMessage{padding:5px 8px;font-size:13px}
+ .phone .lastSpell>div{gap:3px}
+}
+@media(max-height:284px){
+ .phone{--padHeight:clamp(105px,calc(100dvh - var(--top) - var(--floor) - 100px),139px);--gap:4px;--actions:41px;--stick:84px}
+ .phone #intro #menu{width:clamp(200px,38vw,280px)}
+ .phone #intro .menuBtns{width:100%;gap:8px}
+ .phone #intro h1,.phone #intro .menuBtns i,.phone #play.forming #goal{display:none}
+ .phone #intro #logo{max-height:24dvh}
+ .phone #intro .menuBtns :is([data-act=leafbook],.howTo){min-height:35px}
+ .phone #bar [data-skill] svg{width:19px;height:19px}
+ .phone #play #mobileHands .gripView{max-width:76px}
+ .phone #modal[data-kind=pause] .small{padding:10px 16px}
+ .phone #modal[data-kind=pause] p{margin:4px 0 7px}
+ .phone #modal[data-kind=pause] .actions{gap:10px;margin-top:7px}
+ .phone #modal[data-kind=pause] .big{min-height:40px}
+ .phone #modal[data-kind=pause] .textbtn{min-height:31px}
+ .phone #modal[data-kind=pause]{padding-block:5px 11px}
+ .phone #play #joy{bottom:var(--floor)}
+ .phone #play.forming #mobileGuide .touchList{gap:2px}
+ .phone #play.forming #mobileGuide{gap:2px}
+ .phone .touchRoute strong,.phone .meterNote b{font-size:12px}
+ .phone .touchRoute>span{display:none}
+}
+@media(max-width:555px){
+ .phone{--rack:168px;--leftW:109px;--stick:90px}
+ .phone #intro #menu{width:47vw}
+ .phone #intro .menuBtns{width:100%}
+ .phone #tools .openBook{width:43px}
+ .phone #tools .openBook span{display:none}
+ .phone #play #status b{font-size:11px}
+ .phone #play #goal{font-size:11px}
+ .phone .lastSpell>div{gap:2px}
+}

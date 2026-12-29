@@ -1,0 +1,112 @@
+/* Keep the actual hit areas and the drawings in sync at every size. */
+.phone #play:not(.other) #bar{container-type:inline-size}
+.phone #play:not(.other) .inkPad{opacity:var(--circle-opacity,1)}
+.phone #play.other #bar{
+ container-type:inline-size;
+ width:calc(var(--rack) * var(--grid-size,1));
+ height:min(calc(var(--deck) * var(--grid-size,1)),calc(100dvh - var(--top) - var(--floor) - 52px));
+ opacity:var(--grid-opacity,1)
+}
+.phone #play.other.tuning~#modal[data-kind=controls]{padding-right:calc(var(--sr) + 13vw)}
+.phone #play.other.tuning~#modal[data-kind=controls] .panel{width:clamp(180px,calc(37vw - var(--sl) - var(--sr) - 10px),332px)}
+.phone #play.other #mobileGuide{right:calc(var(--edge) + max(var(--rack) * var(--grid-size,1),var(--tools-width,0px)) + 10px)}
+.phone #play:not(.other) #mobileGuide{margin-right:1vw}
+.phone #play #bar .inkLabel{font-size:clamp(14px,10.4cqi,20px)}
+.phone #play #bar .inkSub{font-size:clamp(12px,8.2cqi,15px)}
+@container (max-width:185px){
+ .phone #play #bar .artSlots button{gap:1px}
+ .phone #play #bar .artSlots button svg{width:17px;height:17px}
+}
+@container (max-width:124px){
+ .phone #play #bar .inkLabel{font:700 14px/1 Nunito}
+ .phone #play #bar .inkSub{bottom:14%}
+}
+@container (max-width:111px){
+ .phone #play #bar .inkGhost{inset:8% 12% 33%}
+ .phone #play #bar .inkSub{display:none}
+ .phone #play #bar .inkLabel{bottom:22%;font-size:13px}
+ .phone #play #bar .inkPad[data-mode=idle] .inkLabel{bottom:18%;font-size:0}
+ .phone #play #bar .inkPad[data-mode=idle] .inkLabel:after{content:"Đánh";font:700 14px/1 Nunito}
+}
+@media(max-width:760px){
+ .phone [data-page=play] #tools{gap:5px}
+ .phone [data-page=play] #tools .openBook{width:43px}
+ .phone [data-page=play] #tools .openBook span{display:none}
+}
+@media(max-width:555px){
+ .phone [data-page=play] #tools .round{width:36px;height:36px}
+}
+
+/* Preview the controls against the unfiltered arena while the fight is paused. */
+.phone #play.tuning #joy{display:flex}
+.phone #play.tuning :is(#mobileGuide,#mobileHands){visibility:hidden}
+.phone #modal[data-kind=controls]{
+ background:transparent;backdrop-filter:none;
+ padding:calc(var(--st) + 6px) calc(var(--sr) + 9vw) calc(var(--sb) + 13px) var(--sl)
+}
+.phone #modal[data-kind=controls] .panel{
+ width:clamp(222px,calc(42vw - var(--sl) - var(--sr)),346px);
+ padding:18px 22px 20px;display:grid;gap:10px;container-type:inline-size;
+ font:700 16px/1.2 Nunito;color:#3f2a24;
+ border-radius:20px;box-shadow:0 3px #a86b36,0 6px #381f1d,0 8px 24px #0b162957,inset 0 0 0 4px #fff3d7,inset 0 0 0 6px #d3a05e
+}
+#modal #controlTitle{font:700 21px/1.2 Lora,serif}
+.controlTabs,.controlActions{display:flex;gap:5px}
+.controlTabs{background:#ddbc8754;border:1px solid #c49c6491;border-radius:14px;padding:3px}
+.controlTabs button,.controlActions button{
+ font:700 15px/1 Nunito;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;
+ flex:1;min-height:39px;border-radius:11px;color:#654521
+}
+.controlTabs button svg,.controlActions button svg{height:18px;width:18px}
+.controlTabs [aria-pressed=true]{
+ color:#fff4d7;background:linear-gradient(#21665f,#143d3c);
+ box-shadow:inset 0 0 0 1px #133d3799,0 2px 3px #281b1626
+}
+.controlTabs [aria-pressed=true] svg{color:#ffda84}
+.tuneRow{margin-inline:3px}
+.tuneRow>div{display:flex;align-items:center;justify-content:space-between}
+.tuneRow output{color:#125b50;font-variant-numeric:tabular-nums}
+.tuneRow input[type=range]{
+ appearance:none;-webkit-appearance:none;display:block;margin:0;width:100%;height:33px;cursor:pointer;
+ touch-action:none;background:linear-gradient(to right,#156159 var(--filled),#d9bd8c var(--filled)) no-repeat center/100% 7px;
+ border:0;padding:0;accent-color:#166358
+}
+.tuneRow input::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+ background:#1d6a60;border:3px solid #fff2cf;box-shadow:0 0 0 1.5px #174c43,0 2px 4px #15130e55
+}
+.tuneRow input::-moz-range-thumb{
+ width:18px;height:18px;border-radius:50%;background:#1d6a60;border:3px solid #fff2cf;
+ box-shadow:0 0 0 1.5px #174c43,0 2px 4px #15130e55
+}
+.tuneRow input:focus-visible{outline:2px solid #195549;outline-offset:-1px}
+.controlActions{gap:9px}
+.controlActions button{border:1px solid #a9753d;background:#fff3d6;min-height:42px}
+.controlActions button:disabled{opacity:.55;cursor:default}
+.controlActions button:last-child{background:linear-gradient(#ed5e33,#bc2c19);color:#fffbde;border-color:#862715;box-shadow:inset 0 1px #ffb473,0 2px #792617}
+@media(max-height:345px),(max-width:705px){
+ .phone #modal[data-kind=controls] .panel{gap:6px;padding:14px 16px 16px;font-size:14px}
+ #modal #controlTitle{font-size:18px}
+ .controlTabs button,.controlActions button{font-size:14px;gap:4px;min-height:36px}
+ .tuneRow input[type=range]{height:29px}
+}
+@media(max-width:600px){
+ .phone #modal[data-kind=controls] .panel{width:max(182px,calc(41vw - var(--sl) - var(--sr) - 8px));padding-inline:13px}
+ #modal #controlTitle{font-size:17px}
+ .controlTabs button,.controlActions button{font-size:13px}
+}
+@container (max-width:216px){
+ .controlTabs button svg,.controlActions button svg{display:none}
+ .controlTabs button,.controlActions button{font-size:14px}
+ #modal #controlTitle{font-size:18px}
+}
+@container (max-width:167px){
+ .controlTabs button,.controlActions button{font-size:13px}
+ #modal #controlTitle{font-size:16px}
+}
+@media(max-height:310px){
+ .phone #modal[data-kind=controls] .panel{gap:4px;padding-block:12px 13px}
+ #modal #controlTitle{display:none}
+ .tuneRow input[type=range]{height:28px}
+ .phone #modal[data-kind=controls]{padding-block:4px 10px}
+}
